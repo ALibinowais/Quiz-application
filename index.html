@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link class="title-img" rel="icon" type="image/png" href="favicon.png">
+    <title>Quiz application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!--HOME PAGE -->
+    <div id="homePage">
+
+        <div class="page1">
+            <h1>Welcom To Quiz Home Page!</h1>
+        </div>
+
+        <div class="sec1">
+            <h2>Test Your Knowledge with <br>Quizzes</h2>
+            <p>You're just looking for a fun way to learn our facts. Our <br>quizzes are designed to test your
+                knowledge
+                <br>and make learning interactive
+            </p>
+            <a href="#categories" class="play-now-btn">
+                Play now
+            </a>
+        </div>
+
+        <form action="/search" method="get" class="search-container">
+            <input type="text" name="q" placeholder="Search for your favorite quiz..." class="search-input">
+            <button type="submit" class="search-btn">
+                <span>🔍</span> Search
+            </button>
+        </form>
+
+        <div class="cat">
+            <h2>Categories</h2>
+        </div>
+
+        <section class="cards-section" id="services">
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" alt="HTML">
+                    </div>
+                    <h3>HTML</h3>
+                    <button onclick="startHtmlQuiz()" class="start-quiz-btn">
+                        Start HTML Quiz
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY7FA_HiwPqICprESJOqYL_wZR7U0as9Owkw&s"
+                            alt="CSS">
+                    </div>
+                    <h3>CSS</h3>
+                    <button onclick="startCSSQuiz()" class="start-quiz-btn">
+                        Start CSS Quiz
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvbdf-yPbwTB7cUh0tQWuFPn-HmW6YbW3mxw&s"
+                            alt="JS">
+                    </div>
+                    <h3>JAVASCRIPT</h3>
+                    <button id="startJSQuiz" onclick="startJSQuiz()" class="start-quiz-btn">
+                        Start JS Quiz
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1126/1126012.png" alt="React">
+                    </div>
+                    <h3>REACT</h3>
+                    <button id="startREACTQuiz" onclick="startREACTQuiz()" class="start-quiz-btn">
+                        Start REACT Quiz
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-img">
+                        <img src="data:image/png;base64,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"
+                            alt="C++">
+                    </div>
+                    <h3>C++</h3>
+                    <button id="startCQuiz" onclick="startCQuiz()" class="start-quiz-btn">
+                        Start C++ Quiz
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="recent-activity">
+            <div class="activity-header">
+                <h2>Recent Activity</h2>
+            </div>
+
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="card-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" alt="HTML">
+                    </div>
+                    <div class="activity-icon html-bg"></div>
+                    <div class="activity-info">
+                        <h4>HTML</h4>
+                        <p>30 Question</p>
+                    </div>
+                    <!-- <div>
+                    <button class="HTML">Start Quiz</button>
+                </div> -->
+                    <span id="htmlPercent">0%</span>
+                    <span id="htmlStatus"></span>
+                </div>
+            </div>
+
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="card-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY7FA_HiwPqICprESJOqYL_wZR7U0as9Owkw&s"
+                            alt="CSS">
+                    </div>
+                    <div class="activity-icon css-bg"></div>
+                    <div class="activity-info">
+                        <h4>CSS</h4>
+                        <p>30 Question</p>
+                    </div>
+                    <!-- <div>
+                    <button class="HTML">Start Quiz</button>
+                </div> -->
+                    <span id="htmlPercent">0%</span>
+                    <span id="htmlStatus"></span>
+
+                </div>
+            </div>
+
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="card-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvbdf-yPbwTB7cUh0tQWuFPn-HmW6YbW3mxw&s"
+                            alt="JS">
+                    </div>
+                    <div class="activity-icon js-bg"></div>
+                    <div class="activity-info">
+                        <h4>JAVASCRIPT</h4>
+                        <p>30 Question</p>
+                    </div>
+                    <!-- <div>
+                    <button class="JS">Start Quiz</button>
+                </div> -->
+                    <span id="htmlPercent">0%</span>
+                    <span id="htmlStatus"></span>
+                </div>
+            </div>
+
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="card-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1126/1126012.png" alt="React">
+                    </div>
+                    <div class="activity-icon js-bg"></div>
+                    <div class="activity-info">
+                        <h4>REACT</h4>
+                        <p>30 Question</p>
+                    </div>
+                    <!-- <div>
+                    <button class="REACT">Start Quiz</button>
+                </div> -->
+                    <span id="htmlPercent">0%</span>
+                    <span id="htmlStatus"></span>
+                </div>
+            </div>
+
+
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="card-img">
+                        <img src="data:image/png;base64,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"
+                            alt="C++">
+                    </div>
+                    <div class="activity-icon js-bg"></div>
+                    <div class="activity-info">
+                        <h4>C++</h4>
+                        <p>30 Question</p>
+                    </div>
+                    <!-- <div>
+                    <button class="C">Start Quiz</button>
+                </div> -->
+                    <span id="htmlPercent">0%</span>
+                    <span id="htmlStatus"></span>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <span class="icon">🏠</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <span class="icon">⬜</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <span class="icon">🤍</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <span class="icon">👤</span>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- HTML QUIZ PAGE -->
+    <section id="page2" class="quiz-page" style="display:none;">
+
+        <!-- top bar -->
+        <div class="quiz-header">
+            <span class="back" onclick="goBack()">←</span>
+            <div class="title">
+                <h3>HTML QUIZ</h3>
+                <small>30 Question</small>
+            </div>
+        </div>
+
+        <!-- quiz card -->
+        <div class="quiz-card">
+            <div class="quiz-info">
+                <span>Question: <b id="qCount">1</b>/30</span>
+            </div>
+
+            <h2 class="question">
+                Who is making the Web standards?
+            </h2>
+
+            <div class="options">
+                <button onclick="selectAnswer(this, true)">
+                    The World Wide Web Consortium
+                </button>
+                <button onclick="selectAnswer(this, false)">Microsoft</button>
+                <button onclick="selectAnswer(this, false)">Mozilla</button>
+                <button onclick="selectAnswer(this, false)">Google</button>
+            </div>
+
+
+            <div class="quiz-footer">
+                <button class="nav-btn" onclick="prevQuestion()">Previous</button>
+                <button class="nav-btn active" onclick="nextQuestion()">Next</button>
+            </div>
+
+        </div>
+
+        <!-- bottom buttons -->
+        <!-- <div class="quiz-footer">
+            <button class="nav-btn">Previous</button>
+            <button class="nav-btn active">Next</button>
+        </div> -->
+
+
+
+
+    </section>
+
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
